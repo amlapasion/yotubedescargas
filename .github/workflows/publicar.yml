@@ -1,0 +1,38 @@
+name: Publicar Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publicar-windows
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: windows-latest
+    env:
+      VERSION: 2.2.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Compilar aplicación e instalador
+        shell: pwsh
+        run: |
+          ./compilar.ps1 -Version $env:VERSION
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $nsis)) { choco install nsis -y --no-progress }
+          & $nsis /V2 "/DAPP_VERSION=$env:VERSION" installer/instalar.nsi
+          if ($LASTEXITCODE) { throw "Falló NSIS" }
+          $app = Get-Item release/YOTUBE-DESCARGAS.exe
+          if ($app.VersionInfo.FileVersion -ne "$env:VERSION.0") { throw "Versión incorrecta" }
+      - name: Publicar versión estable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create "v$env:VERSION" release/Instalar-YOTUBE-DESCARGAS.exe release/YOTUBE-DESCARGAS.exe --target $env:GITHUB_SHA --title "YOTUBE DESCARGAS $env:VERSION" --generate-notes

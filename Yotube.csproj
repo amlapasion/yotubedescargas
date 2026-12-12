@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>YOTUBE-DESCARGAS</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>installer/yotube.ico</ApplicationIcon>
+    <Version>2.2.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);release/**;tools/**;validation/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="tools/yt-dlp.exe.gz;tools/deno.exe.gz;tools/ffmpeg.exe.gz;tools/ffprobe.exe.gz" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="tools/bundle.txt" LogicalName="bundle.txt" />
+  </ItemGroup>
+</Project>
+
+
