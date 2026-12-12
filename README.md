@@ -45,3 +45,5 @@ En una copia portátil, el modo interno `--verificar <carpeta>` comprueba descar
 Pulsa **Comprobar actualizaciones** y confirma si quieres instalar la nueva versión. El programa comprueba el SHA-256 del instalador publicado por GitHub antes de ejecutarlo. La actualización instala la aplicación en el perfil de Windows, también si se inicia desde una copia portátil. **Actualizar yt-dlp** actualiza únicamente el motor de descargas.
 
 Cada envío a la rama main genera una versión de Windows en GitHub Actions y publica ambos ejecutables en Releases. Para enviar cambios en los archivos ya registrados desde PowerShell, usa `./publicar.ps1 -Mensaje "Descripción del cambio"`. Añade los archivos nuevos con git add antes de publicar. El proceso requiere acceso de escritura al repositorio.
+
+Si el repositorio pasa a privado, **Comprobar actualizaciones** ofrece abrir GitHub en el navegador. Inicia sesión con una cuenta con acceso al proyecto. Desde la última versión descarga el instalador, cierra la aplicación y ejecútalo. La sesión permanece en el navegador.

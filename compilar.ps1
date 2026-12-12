@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Version = '2.2.1')
+param([string]$Version = '2.2.2')
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot

@@ -17,6 +17,22 @@ static class AppUpdate
     {
         status("Consultando GitHub…");
         using var response = await Client.GetAsync($"https://api.github.com/repos/{Repo}/releases/latest", token);
+        if (response.StatusCode is System.Net.HttpStatusCode.NotFound or System.Net.HttpStatusCode.Unauthorized
+            or System.Net.HttpStatusCode.Forbidden)
+        {
+            token.ThrowIfCancellationRequested();
+            string releasePath = $"/{Repo}/releases/latest";
+            string login = "https://github.com/login?return_to=" + Uri.EscapeDataString(releasePath);
+            status("Consulta la última versión en GitHub.");
+            if (MessageBox.Show(owner,
+                $"Versión instalada {Current.ToString(3)}\n\nGitHub no permite consultar la versión públicamente. " +
+                "Si el repositorio es privado, inicia sesión con una cuenta que tenga acceso.\n\n" +
+                $"En la página de la última versión, descarga {Installer}, cierra la aplicación y abre el instalador.\n\n" +
+                "¿Abrir GitHub en el navegador?",
+                "Acceso a GitHub", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                Process.Start(new ProcessStartInfo(login) { UseShellExecute = true });
+            return false;
+        }
         response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await response.Content.ReadAsStreamAsync(token));
         var release = json.RootElement;

@@ -5,7 +5,7 @@
     <AssemblyName>YOTUBE-DESCARGAS</AssemblyName>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>installer/yotube.ico</ApplicationIcon>
-    <Version>2.2.1</Version>
+    <Version>2.2.2</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

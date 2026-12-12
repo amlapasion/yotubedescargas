@@ -1,6 +1,6 @@
 ﻿Unicode true
 !ifndef APP_VERSION
-!define APP_VERSION "2.2.1"
+!define APP_VERSION "2.2.2"
 !endif
 !include "FileFunc.nsh"
 Var Updating
